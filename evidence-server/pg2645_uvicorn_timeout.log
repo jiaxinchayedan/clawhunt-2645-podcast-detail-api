@@ -1,0 +1,35 @@
+=== timeout case: RELATED_STUB_DELAY_MS=2000, port 8102 ===
+DATABASE_URL=postgresql+psycopg://postgres:***@127.0.0.1:55432/clawhunt_2645 RELATED_STUB_DELAY_MS=2000
+uvicorn PID=2666113
+$ curl -s -o resp -w http_code,time_total /api/mini/podcast/episodes/founders-001
+http_code=200 time_total=0.845585
+exit=0
+title= 第 1 期：从场地到产业连接 | related_items= [] | chapters= 3 | guests= 2 | play= self_hosted
+$ python scripts/check_response.py .artifacts/pg_resp_delay2000.json
+banned_keys=0 related_items=0 cap=6 basic_ok=1 links_ok=1
+exit=0
+=== PG16 row counts (proof data served from PG) ===
+$ docker exec clawhunt-pg16 psql -U postgres -d clawhunt_2645 -c 'select count(*) from podcast_episodes'
+ episodes 
+----------
+        7
+(1 row)
+
+exit=0
+ guests 
+--------
+      4
+(1 row)
+
+exit=0
+=== uvicorn log ===
+INFO:     Started server process [2666113]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8102 (Press CTRL+C to quit)
+INFO:     127.0.0.1:47444 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47460 - "GET /api/mini/podcast/episodes/founders-001 HTTP/1.1" 200 OK
+=== stop uvicorn by PID ===
+kill 2666113
+kill exit=0
+uvicorn PID 2666113 terminated

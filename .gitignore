@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.venv/
+# 交付要带上测试结果与真实响应，只排除本地 SQLite 库文件
+.artifacts/*.db

@@ -1,0 +1,15 @@
+$ docker exec clawhunt-pg16 psql -U postgres -d clawhunt_2645 -c '\dt'
+              List of relations
+ Schema |       Name       | Type  |  Owner   
+--------+------------------+-------+----------
+ public | alembic_version  | table | postgres
+ public | member_companies | table | postgres
+ public | podcast_chapters | table | postgres
+ public | podcast_episodes | table | postgres
+ public | podcast_guests   | table | postgres
+ public | stub_activities  | table | postgres
+ public | stub_courses     | table | postgres
+ public | stub_deals       | table | postgres
+(8 rows)
+
+exit=0

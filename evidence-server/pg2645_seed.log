@@ -1,0 +1,12 @@
+$ python scripts/seed.py
+seeded episodes=7
+exit=0
+$ python -c (list episodes in PG)
+founders-001 published self_hosted None
+founders-002 published external_embed None
+founders-003 published self_hosted None
+founders-004 draft self_hosted None
+founders-005 removed self_hosted None
+founders-006 archived self_hosted None
+founders-007 published external_embed None
+exit=0

@@ -1,0 +1,7 @@
+DATABASE_URL=postgresql+psycopg://postgres:***@127.0.0.1:55432/clawhunt_2645
+$ python scripts/export_openapi.py
+openapi written: /root/clawhunt-delivery/2645/openapi.json
+exit=0
+$ python scripts/check_openapi.py
+extra_fields=0 required_missing=0 checked=8
+exit=0

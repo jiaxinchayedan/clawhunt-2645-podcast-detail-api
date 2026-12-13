@@ -1,0 +1,355 @@
+{
+  "org_id": "11111111-1111-1111-1111-111111111111",
+  "site_id": "22222222-2222-2222-2222-222222222222",
+  "created_by": "33333333-3333-3333-3333-333333333333",
+  "companies": [
+    {
+      "id": "c0000001-0000-4000-8000-000000000001",
+      "short_name": "青禾智造",
+      "logo_url": "https://cdn.example.invalid/logo/qinghe.png",
+      "capability_tags": [
+        "精密制造",
+        "供应链协同",
+        "小批量试产",
+        "模具开发",
+        "质量体系",
+        "海外认证",
+        "产线改造"
+      ],
+      "cert_level": "AAA",
+      "contact_phone": "000-0000-0001",
+      "contact_mobile": "000-0000-0002",
+      "contact_wechat": "qinghe_wx",
+      "contact_email": "contact@qinghe.example.invalid"
+    },
+    {
+      "id": "c0000002-0000-4000-8000-000000000002",
+      "short_name": "北岸数科",
+      "logo_url": "https://cdn.example.invalid/logo/beian.png",
+      "capability_tags": [
+        "数据治理",
+        "私有化部署",
+        "行业模型"
+      ],
+      "cert_level": "AA",
+      "contact_phone": "000-0000-0011",
+      "contact_mobile": "000-0000-0012",
+      "contact_wechat": "beian_wx",
+      "contact_email": "contact@beian.example.invalid"
+    },
+    {
+      "id": "c0000003-0000-4000-8000-000000000003",
+      "short_name": "云栖物流",
+      "logo_url": null,
+      "capability_tags": [
+        "仓配一体",
+        "跨境专线"
+      ],
+      "cert_level": "A",
+      "contact_phone": "000-0000-0021",
+      "contact_mobile": null,
+      "contact_wechat": "yunqi_wx",
+      "contact_email": "contact@yunqi.example.invalid"
+    }
+  ],
+  "episodes": [
+    {
+      "slug": "founders-001",
+      "title": "第 1 期：从场地到产业连接",
+      "subtitle": "一位制造企业创始人的十年",
+      "cover_url": "https://cdn.example.invalid/cover/founders-001.png",
+      "column_name": "创始人播客",
+      "duration_sec": 3120,
+      "published_at": "2026-11-02T10:00:00",
+      "status": "published",
+      "summary_md": "# 本期要点\n\n我们聊了三件事：\n\n- 场地运营如何转向产业连接\n- 会员企业之间的**能力互补**\n- 下一阶段的资源对接\n\n> 合作内容由会员空间平台与嘉宾共同制作。\n\n<script>alert('x')</script>\n\n<p onclick=\"steal()\">点击领取资料</p>\n\n![外链封面](https://evil.example.invalid/a.png)\n\n![内嵌图](data:image/png;base64,iVBORw0KGgo=)\n",
+      "disclosure": "本节目含合作内容，由平台与会员企业共同策划。",
+      "play_mode": "self_hosted",
+      "play_path": "/api/mini/podcast/episodes/founders-001/play",
+      "external_platform": null,
+      "external_url": null,
+      "external_links": [
+        {
+          "platform": "小宇宙",
+          "url": "https://podcast.example.invalid/founders-001"
+        },
+        {
+          "platform": "喜马拉雅",
+          "url": "https://audio.example.invalid/founders-001"
+        }
+      ],
+      "chapters": [
+        {
+          "start_sec": 0,
+          "title": "开场与自我介绍"
+        },
+        {
+          "start_sec": 420,
+          "title": "场地运营的转折点"
+        },
+        {
+          "start_sec": 1680,
+          "title": "会员企业能力互补"
+        }
+      ],
+      "guests": [
+        {
+          "display_name": "林远舟",
+          "title": "创始人",
+          "role": "主讲",
+          "company_id": "c0000001-0000-4000-8000-000000000001",
+          "contact_phone": "000-0000-1001",
+          "contact_wechat": "lin_wx",
+          "contact_email": "lin@qinghe.example.invalid"
+        },
+        {
+          "display_name": "沈知微",
+          "title": "合伙人",
+          "role": "对谈",
+          "company_id": "c0000002-0000-4000-8000-000000000002",
+          "contact_phone": "000-0000-1002",
+          "contact_wechat": "shen_wx",
+          "contact_email": "shen@beian.example.invalid"
+        }
+      ]
+    },
+    {
+      "slug": "founders-002",
+      "title": "第 2 期：数据中台的第一性原理",
+      "subtitle": "先解决谁的什么问题",
+      "cover_url": "https://cdn.example.invalid/cover/founders-002.png",
+      "column_name": "创始人播客",
+      "duration_sec": 2760,
+      "published_at": "2026-11-09T10:00:00",
+      "status": "published",
+      "summary_md": "## 核心观点\n\n数据中台不是技术项目，而是**业务共识**项目。\n\n1. 先对齐指标口径\n2. 再谈系统边界\n",
+      "disclosure": null,
+      "play_mode": "external_embed",
+      "play_path": null,
+      "external_platform": "小宇宙",
+      "external_url": "https://podcast.example.invalid/founders-002",
+      "external_links": [
+        {
+          "platform": "小宇宙",
+          "url": "https://podcast.example.invalid/founders-002"
+        }
+      ],
+      "chapters": [
+        {
+          "start_sec": 0,
+          "title": "开场"
+        },
+        {
+          "start_sec": 600,
+          "title": "指标口径之争"
+        }
+      ],
+      "guests": [
+        {
+          "display_name": "周景行",
+          "title": "CTO",
+          "role": "主讲",
+          "company_id": "c0000002-0000-4000-8000-000000000002",
+          "contact_phone": "000-0000-1003",
+          "contact_wechat": "zhou_wx",
+          "contact_email": "zhou@beian.example.invalid"
+        }
+      ]
+    },
+    {
+      "slug": "founders-003",
+      "title": "第 3 期：跨境仓配的坑与机会",
+      "subtitle": null,
+      "cover_url": null,
+      "column_name": "创始人播客",
+      "duration_sec": 2400,
+      "published_at": "2026-11-16T10:00:00",
+      "status": "published",
+      "summary_md": "这一期没有嘉宾，只有主持人的独白。\n",
+      "disclosure": "本节目为平台自制内容。",
+      "play_mode": "self_hosted",
+      "play_path": null,
+      "external_platform": null,
+      "external_url": null,
+      "external_links": [],
+      "chapters": [],
+      "guests": []
+    },
+    {
+      "slug": "founders-004",
+      "title": "第 4 期（未发布）",
+      "subtitle": null,
+      "cover_url": null,
+      "column_name": "创始人播客",
+      "duration_sec": 1800,
+      "published_at": null,
+      "status": "draft",
+      "summary_md": "草稿。",
+      "disclosure": null,
+      "play_mode": "self_hosted",
+      "play_path": null,
+      "external_platform": null,
+      "external_url": null,
+      "external_links": [],
+      "chapters": [],
+      "guests": []
+    },
+    {
+      "slug": "founders-005",
+      "title": "第 5 期（已下架）",
+      "subtitle": null,
+      "cover_url": null,
+      "column_name": "创始人播客",
+      "duration_sec": 2100,
+      "published_at": "2026-11-23T10:00:00",
+      "status": "removed",
+      "summary_md": "已下架。",
+      "disclosure": null,
+      "play_mode": "self_hosted",
+      "play_path": null,
+      "external_platform": null,
+      "external_url": null,
+      "external_links": [],
+      "chapters": [],
+      "guests": []
+    },
+    {
+      "slug": "founders-006",
+      "title": "第 6 期（已归档）",
+      "subtitle": null,
+      "cover_url": null,
+      "column_name": "创始人播客",
+      "duration_sec": 1950,
+      "published_at": "2026-11-30T10:00:00",
+      "status": "archived",
+      "summary_md": "已归档。",
+      "disclosure": null,
+      "play_mode": "self_hosted",
+      "play_path": null,
+      "external_platform": null,
+      "external_url": null,
+      "external_links": [],
+      "chapters": [],
+      "guests": []
+    },
+    {
+      "slug": "founders-007",
+      "title": "第 7 期：产业园区里的 AI 工具",
+      "subtitle": "从 SOP 到智能体",
+      "cover_url": "https://cdn.example.invalid/cover/founders-007.png",
+      "column_name": "创始人播客",
+      "duration_sec": 3300,
+      "published_at": "2026-12-07T10:00:00",
+      "status": "published",
+      "summary_md": "我们把 `SOP` 文档变成了可执行流程。\n\n<a href=\"https://example.invalid/doc\" onclick=\"track()\">延伸阅读</a>\n",
+      "disclosure": "本节目含合作内容。",
+      "play_mode": "external_embed",
+      "play_path": null,
+      "external_platform": "喜马拉雅",
+      "external_url": "https://audio.example.invalid/founders-007",
+      "external_links": [
+        {
+          "platform": "喜马拉雅",
+          "url": "https://audio.example.invalid/founders-007"
+        },
+        {
+          "platform": "网易云音乐",
+          "url": "https://music.example.invalid/founders-007"
+        }
+      ],
+      "chapters": [
+        {
+          "start_sec": 0,
+          "title": "开场"
+        },
+        {
+          "start_sec": 900,
+          "title": "SOP 智能化"
+        }
+      ],
+      "guests": [
+        {
+          "display_name": "顾清欢",
+          "title": "运营总监",
+          "role": "嘉宾",
+          "company_id": "c0000003-0000-4000-8000-000000000003",
+          "contact_phone": "000-0000-1007",
+          "contact_wechat": "gu_wx",
+          "contact_email": "gu@yunqi.example.invalid"
+        }
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "a0000001-0000-4000-8000-000000000001",
+      "title": "产业资源对接会（冬季场）",
+      "subtitle": "线下闭门",
+      "status": "public",
+      "cover_url": "https://cdn.example.invalid/act/1.png",
+      "url": "/pages/activity/a0000001"
+    },
+    {
+      "id": "a0000002-0000-4000-8000-000000000002",
+      "title": "会员企业走访日",
+      "subtitle": "报名中",
+      "status": "enrolling",
+      "cover_url": null,
+      "url": "/pages/activity/a0000002"
+    },
+    {
+      "id": "a0000003-0000-4000-8000-000000000003",
+      "title": "未公开活动",
+      "subtitle": null,
+      "status": "draft",
+      "cover_url": null,
+      "url": null
+    },
+    {
+      "id": "a0000004-0000-4000-8000-000000000004",
+      "title": "已结束活动",
+      "subtitle": null,
+      "status": "ended",
+      "cover_url": null,
+      "url": null
+    }
+  ],
+  "courses": [
+    {
+      "id": "k0000001-0000-4000-8000-000000000001",
+      "title": "创始人股权与治理",
+      "subtitle": "线上课",
+      "status": "public",
+      "cover_url": null,
+      "url": "/pages/course/k0000001"
+    },
+    {
+      "id": "k0000002-0000-4000-8000-000000000002",
+      "title": "已关闭课程",
+      "subtitle": null,
+      "status": "closed",
+      "cover_url": null,
+      "url": null
+    }
+  ],
+  "deals": [
+    {
+      "id": "d0000001-0000-4000-8000-000000000001",
+      "title": "精密结构件年度采购需求",
+      "subtitle": "公开商机",
+      "status": "public",
+      "cover_url": null,
+      "url": "/pages/deal/d0000001",
+      "budget_cents": 120000000
+    },
+    {
+      "id": "d0000002-0000-4000-8000-000000000002",
+      "title": "已关闭商机",
+      "subtitle": null,
+      "status": "closed",
+      "cover_url": null,
+      "url": null,
+      "budget_cents": 5000000
+    }
+  ]
+}

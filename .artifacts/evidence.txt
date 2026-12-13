@@ -1,0 +1,51 @@
+本文件为 2026-12-13 在交付环境实际运行的命令与输出（Windows / Python 3.14.3）。
+环境：SQLite（本机无 docker，PostgreSQL 16 未验证，详见 README「证据与限制」）。
+
+[1] Alembic 迁移（全新 SQLite 库）
+$ DATABASE_URL=sqlite:///.../.artifacts/migrate_fresh.db python -m alembic -c alembic.ini upgrade head
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, 初始表结构：节目、章节、嘉宾、会员企业（桩）、活动/课程/商机（桩）
+
+$ python -m alembic -c alembic.ini current
+0001_initial (head)
+
+[2] seed
+$ python scripts/seed.py
+seeded episodes=7
+
+[3] pytest（-s，--junitxml=.artifacts/junit.xml，输出见 .artifacts/test.log）
+$ python -m pytest -s --junitxml=.artifacts/junit.xml
+38 passed, 1 warning in 1.97s
+超时用例实测输出：elapsed_s=0.807 stub_calls=3 related_items=0 cancelled=3
+
+[4] check_junit
+$ python scripts/check_junit.py .artifacts/junit.xml
+tests=38 failures=0 errors=0 skipped=0
+
+[5] OpenAPI
+$ python scripts/export_openapi.py
+openapi written: .../repo/openapi.json
+$ python scripts/check_openapi.py
+extra_fields=0 required_missing=0 checked=8
+
+[6] 真实 HTTP（uvicorn 127.0.0.1:8011 + curl）
+$ curl -s -o .artifacts/resp.json -w "http=%{http_code} time=%{time_total}s" http://127.0.0.1:8011/api/mini/podcast/episodes/founders-001
+http=200 time=0.038095s
+$ python scripts/check_response.py .artifacts/resp.json
+banned_keys=0 related_items=4 cap=6 basic_ok=1 links_ok=1
+
+$ curl 各不可用状态
+founders-004 -> {"code":"EPISODE_UNAVAILABLE","message":"节目不可用：founders-004"} http=404
+founders-005 -> {"code":"EPISODE_UNAVAILABLE","message":"节目不可用：founders-005"} http=404
+founders-006 -> {"code":"EPISODE_UNAVAILABLE","message":"节目不可用：founders-006"} http=404
+not-exists   -> {"code":"EPISODE_UNAVAILABLE","message":"节目不可用：not-exists"}   http=404
+
+[7] 真实 HTTP + 相关推荐桩延迟 2 秒（独立进程 RELATED_STUB_DELAY_MS=2000，端口 8012）
+$ curl -s -o .artifacts/resp_delay2000.json -w "http=%{http_code} time=%{time_total}s" http://127.0.0.1:8012/api/mini/podcast/episodes/founders-001
+http=200 time=0.831666s
+响应：related_items=0，title/guests(2)/chapters(3) 正常返回
+
+[8] 未产出
+- make dev（docker compose 起 pg16+pgvector）：本环境无 docker，未运行。
+- PostgreSQL 16 上的迁移与测试：未运行，仅在 SQLite 上验证。

@@ -1,0 +1,54 @@
+=== 2645 迁移索引对齐后复核
+--- downgrade base
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0001_initial -> , 初始表结构：节目、章节、嘉宾、会员企业（桩）、活动/课程/商机（桩）
+exit=0
+--- upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial, 初始表结构：节目、章节、嘉宾、会员企业（桩）、活动/课程/商机（桩）
+exit=0
+--- alembic check
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+No new upgrade operations detected.
+exit=0
+--- psql \\d podcast_guests
+                         Table "public.podcast_guests"
+     Column     |            Type             | Collation | Nullable | Default 
+----------------+-----------------------------+-----------+----------+---------
+ id             | character varying(36)       |           | not null | 
+ org_id         | character varying(36)       |           | not null | 
+ site_id        | character varying(36)       |           | not null | 
+ created_at     | timestamp without time zone |           | not null | 
+ created_by     | character varying(36)       |           |          | 
+ updated_at     | timestamp without time zone |           | not null | 
+ deleted_at     | timestamp without time zone |           |          | 
+ episode_id     | character varying(36)       |           | not null | 
+ display_name   | character varying(120)      |           | not null | 
+ title          | character varying(200)      |           |          | 
+ role           | character varying(60)       |           |          | 
+ company_id     | character varying(36)       |           |          | 
+ contact_phone  | character varying(40)       |           |          | 
+ contact_wechat | character varying(60)       |           |          | 
+ contact_email  | character varying(120)      |           |          | 
+ sort_order     | integer                     |           | not null | 0
+Indexes:
+    "podcast_guests_pkey" PRIMARY KEY, btree (id)
+    "ix_podcast_guests_company_id" btree (company_id)
+    "ix_podcast_guests_episode_id" btree (episode_id)
+    "ix_podcast_guests_org_id" btree (org_id)
+    "ix_podcast_guests_site_id" btree (site_id)
+Foreign-key constraints:
+    "podcast_guests_episode_id_fkey" FOREIGN KEY (episode_id) REFERENCES podcast_episodes(id)
+
+--- seed
+seeded episodes=7
+seed_exit=0

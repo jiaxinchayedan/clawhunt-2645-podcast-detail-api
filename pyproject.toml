@@ -1,0 +1,22 @@
+[project]
+name = "podcast-detail-api"
+version = "0.1.0"
+description = "会员空间平台 · 节目详情聚合接口（章节、嘉宾卡、相关推荐与播放信息）"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "sqlalchemy>=2.0",
+  "alembic>=1.13",
+  "pydantic>=2.6",
+  "httpx>=0.27",
+  "psycopg[binary]>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
